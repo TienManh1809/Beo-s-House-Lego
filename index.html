@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beo's House - Lego UK Blog & Model Showcase</title>
+    <meta name="description" content="Official Lego UK blog showcasing amazing Lego models including houses, cars, bonsai photography and more. Explore Beo's House collection.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'lego-red': '#DA291C',
+                        'lego-yellow': '#FFD700',
+                        'lego-blue': '#0055A4',
+                        'lego-green': '#237841',
+                        'lego-orange': '#FF6B35',
+                        'lego-dark': '#1A1A1A',
+                        'lego-light': '#F8F9FA'
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'roboto': ['Roboto', 'sans-serif']
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 2s infinite',
+                        'pulse-slow': 'pulse 3s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .language-active {
+            background-color: #FFD700 !important;
+            color: #1A1A1A !important;
+            font-weight: 600;
+        }
+        .lego-brick {
+            background-image: linear-gradient(45deg, #e0e0e0 25%, transparent 25%, transparent 75%, #e0e0e0 75%, #e0e0e0),
+                              linear-gradient(45deg, #e0e0e0 25%, transparent 25%, transparent 75%, #e0e0e0 75%, #e0e0e0);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .nav-active {
+            border-bottom: 3px solid #DA291C;
+            color: #DA291C;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-lego-light font-roboto">
+    <!-- Language Data -->
+    <script>
+        const translations = {
+            "en": {
+                "siteTitle": "Beo's House",
+                "siteSubtitle": "Lego UK Blog & Model Showcase",
+                "navHome": "Home",
+                "navArchitecture": "Architecture",
+                "navVehicles": "Vehicles",
+                "navNature": "Nature & Bonsai",
+                "navBlog": "Blog",
+                "navContact": "Contact",
+                "heroTitle": "Welcome to Beo's House",
+                "heroSubtitle": "Discover amazing Lego creations from the UK's premier Lego enthusiast",
+                "heroButton": "Explore Models",
+                "featuredTitle": "Featured Lego Models",
+                "featuredSubtitle": "Handcrafted masterpieces from our collection",
+                "categoryTitle": "Browse by Category",
+                "categorySubtitle": "Explore our diverse Lego collections",
+                "categoryArchitecture": "Architecture",
+                "categoryArchitectureDesc": "Detailed buildings, houses, and structures",
+                "categoryVehicles": "Vehicles",
+                "categoryVehiclesDesc": "Cars, trucks, and transportation models",
+                "categoryNature": "Nature & Bonsai",
+                "categoryNatureDesc": "Botanical sets and photography scenes",
+                "latestTitle": "Latest Blog Posts",
+                "latestSubtitle": "Tips, tutorials, and Lego building insights",
+                "post1Title": "Building the Perfect Lego House",
+                "post1Desc": "Step-by-step guide to creating detailed architectural models",
+                "post2Title": "Lego Car Collection Tips",
+                "post2Desc": "How to display and maintain your vehicle models",
+                "post3Title": "Bonsai Photography with Lego",
+                "post3Desc": "Creating stunning nature scenes with botanical sets",
+                "readMore": "Read More",
+                "viewAll": "View All Models",
+                "exploreCategory": "Explore Category",
+                "footerAbout": "About Beo's House",
+                "footerAboutText": "Official Lego UK blog showcasing amazing Lego models including houses, cars, bonsai photography and more.",
+                "footerQuickLinks": "Quick Links",
+                "footerCategories": "Categories",
+                "footerContact": "Contact Us",
+                "footerAddress": "123 Brick Lane, London, UK",
+                "footerEmail": "hello@beoshouse.co.uk",
+                "footerPhone": "+44 20 7123 4567",
+                "footerCopyright": "© 2024 Beo's House. All rights reserved. Lego is a trademark of the LEGO Group.",
+                "languageButton": "Tiếng Việt",
+                "languageTooltip": "Switch to Vietnamese"
+            },
+            "vi": {
+                "siteTitle": "Ngôi Nhà Beo",
+                "siteSubtitle": "Blog Lego UK & Trưng bày Mô hình",
+                "navHome": "Trang chủ",
+                "navArchitecture": "Kiến trúc",
+                "navVehicles": "Phương tiện",
+                "navNature": "Thiên nhiên & Bonsai",
+                "navBlog": "Blog",
+                "navContact": "Liên hệ",
+                "heroTitle": "Chào mừng đến Ngôi Nhà Beo",
+                "heroSubtitle": "Khám phá những tác phẩm Lego tuyệt vời từ người đam mê Lego hàng đầu Vương quốc Anh",
+                "heroButton": "Khám phá Mô hình",
+                "featuredTitle": "Mô hình Lego Nổi bật",
+                "featuredSubtitle": "Kiệt tác thủ công từ bộ sưu tập của chúng tôi",
+                "categoryTitle": "Duyệt theo Danh mục",
+                "categorySubtitle": "Khám phá bộ sưu tập Lego đa dạng của chúng tôi",
+                "categoryArchitecture": "Kiến trúc",
+                "categoryArchitectureDesc": "Tòa nhà, nhà cửa và công trình chi tiết",
+                "categoryVehicles": "Phương tiện",
+                "categoryVehiclesDesc": "Ô tô, xe tải và mô hình giao thông",
+                "categoryNature": "Thiên nhiên & Bonsai",
+                "categoryNatureDesc": "Bộ thực vật và cảnh chụp ảnh",
+                "latestTitle": "Bài viết Blog Mới nhất",
+                "latestSubtitle": "Mẹo, hướng dẫn và hiểu biết về xây dựng Lego",
+                "post1Title": "Xây dựng Ngôi nhà Lego Hoàn hảo",
+                "post1Desc": "Hướng dẫn từng bước tạo mô hình kiến trúc chi tiết",
+                "post2Title": "Mẹo Sưu tập Xe Lego",
+                "post2Desc": "Cách trưng bày và bảo quản mô hình phương tiện của bạn",
+                "post3Title": "Chụp ảnh Bonsai với Lego",
+                "post3Desc": "Tạo cảnh thiên nhiên tuyệt đẹp với bộ thực vật",
+                "readMore": "Đọc thêm",
+                "viewAll": "Xem tất cả Mô hình",
+                "exploreCategory": "Khám phá Danh mục",
+                "footerAbout": "Về Ngôi Nhà Beo",
+                "footerAboutText": "Blog Lego UK chính thức trưng bày những mô hình Lego tuyệt vời bao gồm nhà cửa, ô tô, ảnh bonsai và hơn thế nữa.",
+                "footerQuickLinks": "Liên kết nhanh",
+                "footerCategories": "Danh mục",
+                "footerContact": "Liên hệ chúng tôi",
+                "footerAddress": "123 Brick Lane, London, UK",
+                "footerEmail": "hello@beoshouse.co.uk",
+                "footerPhone": "+44 20 7123 4567",
+                "footerCopyright": "© 2024 Ngôi Nhà Beo. Mọi quyền được bảo lưu. Lego là nhãn hiệu của Tập đoàn LEGO.",
+                "languageButton": "English",
+                "languageTooltip": "Chuyển sang tiếng Anh"
+            }
+        };
+        
+        let currentLanguage = "en";
+        
+        function switchLanguage() {
+            currentLanguage = currentLanguage === "en" ? "vi" : "en";
+            updatePageContent();
+            updateLanguageButton();
+        }
+        
+        function updatePageContent() {
+            const trans = translations[currentLanguage];
+            
+            // Update all elements with data-translate attribute
+            document.querySelectorAll("[data-translate]").forEach(element => {
+                const key = element.getAttribute("data-translate");
+                if (trans[key]) {
+                    element.textContent = trans[key];
+                }
+            });
+            
+            // Update title and meta description
+            document.title = trans.siteTitle + " - " + trans.siteSubtitle;
+            document.querySelector('meta[name="description"]').setAttribute("content", trans.footerAboutText);
+        }
+        
+        function updateLanguageButton() {
+            const button = document.getElementById("languageButton");
+            const trans = translations[currentLanguage];
+            button.textContent = trans.languageButton;
+            button.title = trans.languageTooltip;
+            
+            // Update active state
+            const enFlag = document.getElementById("enFlag");
+            const viFlag = document.getElementById("viFlag");
+            
+            if (currentLanguage === "en") {
+                enFlag.classList.add("language-active");
+                viFlag.classList.remove("language-active");
+            } else {
+                viFlag.classList.add("language-active");
+                enFlag.classList.remove("language-active");
+            }
+        }
+        
+        function navigateTo(page) {
+            // In a real application, this would load different pages
+            // For this demo, we'll show an alert and update active nav
+            document.querySelectorAll(".nav-link").forEach(link => {
+                link.classList.remove("nav-active");
+            });
+            event.target.classList.add("nav-active");
+            
+            if (page === "architecture") {
+                window.location.href = "#architecture";
+                document.getElementById("featuredModels").scrollIntoView({ behavior: "smooth" });
+            } else if (page === "vehicles") {
+                window.location.href = "#vehicles";
+                document.getElementById("featuredModels").scrollIntoView({ behavior: "smooth" });
+            } else if (page === "nature") {
+                window.location.href = "#nature";
+                document.getElementById("featuredModels").scrollIntoView({ behavior: "smooth" });
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-lego-light font-roboto">
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                    <div class="w-12 h-12 bg-lego-red rounded-lg flex items-center justify-center">
+                        <i class="fas fa-cube text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl md:text-3xl font-bold text-lego-dark font-poppins" data-translate="siteTitle">Beo's House</h1>
+                        <p class="text-sm text-gray-600" data-translate="siteSubtitle">Lego UK Blog & Model Showcase</p>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="flex flex-wrap justify-center gap-2 md:gap-6">
+                    <a href="javascript:void(0)" onclick="navigateTo('home')" class="nav-link px-3 py-2 text-gray-700 hover:text-lego-red transition-colors font-medium" data-translate="navHome">Home</a>
+                    <a href="javascript:void(0)" onclick="navigateTo('architecture')" class="nav-link px-3 py-2 text-gray-700 hover:text-lego-red transition-colors font-medium" data-translate="navArchitecture">Architecture</a>
+                    <a href="javascript:void(0)" onclick="navigateTo('vehicles')" class="nav-link px-3 py-2 text-gray-700 hover:text-lego-red transition-colors font-medium" data-translate="navVehicles">Vehicles</a>
+                    <a href="javascript:void(0)" onclick="navigateTo('nature')" class="nav-link px-3 py-2 text-gray-700 hover:text-lego-red transition-colors font-medium" data-translate="navNature">Nature & Bonsai</a>
+                    <a href="javascript:void(0)" onclick="navigateTo('blog')" class="nav-link px-3 py-2 text-gray-700 hover:text-lego-red transition-colors font-medium" data-translate="navBlog">Blog</a>
+                    <a href="javascript:void(0)" onclick="navigateTo('contact')" class="nav-link px-3 py-2 text-gray-700 hover:text-lego-red transition-colors font-medium" data-translate="navContact">Contact</a>
+                    
+                    <!-- Language Switcher -->
+                    <div class="flex items-center space-x-2 ml-2 md:ml-4">
+                        <button id="languageButton" onclick="switchLanguage()" class="flex items-center space-x-2 px-4 py-2 bg-lego-blue text-white rounded-lg hover:bg-lego-dark transition-colors" title="Switch to Vietnamese">
+                            <i class="fas fa-globe"></i>
+                            <span data-translate="languageButton">Tiếng Việt</span>
+                        </button>
+                        <div class="flex">
+                            <span id="enFlag" class="language-active px-2 py-1 text-xs bg-lego-yellow text-lego-dark font-bold rounded-l">EN</span>
+                            <span id="viFlag" class="px-2 py-1 text-xs bg-gray-200 text-gray-700 rounded-r">VI</span>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-r from-lego-blue to-lego-red text-white py-12 md:py-20">
+        <div class="absolute inset-0 lego-brick opacity-10"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 font-poppins" data-translate="heroTitle">Welcome to Beo's House</h2>
+                <p class="text-xl md:text-2xl mb-8 opacity-90" data-translate="heroSubtitle">Discover amazing Lego creations from the UK's premier Lego enthusiast</p>
+                <button onclick="document.getElementById('featuredModels').scrollIntoView({ behavior: 'smooth' })" class="bg-lego-yellow text-lego-dark px-8 py-3 rounded-lg font-bold text-lg hover:bg-white transition-all transform hover:scale-105">
+                    <span data-translate="heroButton">Explore Models</span>
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Models Section -->
+    <section id="featuredModels" class="py-12 md:py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-lego-dark mb-4 font-poppins" data-translate="featuredTitle">Featured Lego Models</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto" data-translate="featuredSubtitle">Handcrafted masterpieces from our collection</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Architecture Model -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+                    <div class="relative overflow-hidden">
+                        <img src="https://www.mykingdom.com.vn/cdn/shop/files/do-choi-lap-rap-ngoi-nha-hien-dai-lego-creator-31153_1.jpg?v=1741235517&width=1445
+" alt="Modern Lego house architecture model" class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110" loading="lazy">
+                        <div class="absolute top-4 left-4 bg-lego-red text-white px-3 py-1 rounded-full text-sm font-bold">
+                            <span data-translate="categoryArchitecture">Architecture</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-lego-dark mb-2">Modern Villa Collection</h3>
+                        <p class="text-gray-600 mb-4">Detailed 2,500-piece modern villa with interior design and landscaping.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lego-blue font-bold">£149.99</span>
+                            <button class="bg-lego-blue text-white px-4 py-2 rounded-lg hover:bg-lego-dark transition-colors">
+                                <span data-translate="viewAll">View Details</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Vehicle Model -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+                    <div class="relative overflow-hidden">
+                        <img src="https://www.mykingdom.com.vn/cdn/shop/files/945918a1fc1166f415ba6a5e120e6c89.jpg?v=1725519747&width=1445" alt="Sports car Lego model with detailed interior" class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110" loading="lazy">
+                        <div class="absolute top-4 left-4 bg-lego-green text-white px-3 py-1 rounded-full text-sm font-bold">
+                            <span data-translate="categoryVehicles">Vehicles</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-lego-dark mb-2">Sports Car Series</h3>
+                        <p class="text-gray-600 mb-4">1:8 scale sports car with working steering and detailed engine.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lego-blue font-bold">£199.99</span>
+                            <button class="bg-lego-blue text-white px-4 py-2 rounded-lg hover:bg-lego-dark transition-colors">
+                                <span data-translate="viewAll">View Details</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- NinjaGO Model -->
+                <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+                    <div class="relative overflow-hidden">
+                        <img src="https://www.mykingdom.com.vn/cdn/shop/files/do-choi-lap-rap-dau-truong-ninjago-lego-nijago-71818_1.jpg?v=1751253856&width=1445" alt="Lego bonsai tree with cherry blossom flowers" class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110" loading="lazy">
+                        <div class="absolute top-4 left-4 bg-lego-orange text-white px-3 py-1 rounded-full text-sm font-bold">
+                            <span data-translate="categoryNature">NinjaGO</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-lego-dark mb-2">NinjaGO</h3>
+                        <p class="text-gray-600 mb-4">Ninja belong to japanese.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lego-blue font-bold">£79.99</span>
+                            <button class="bg-lego-blue text-white px-4 py-2 rounded-lg hover:bg-lego-dark transition-colors">
+                                <span data-translate="viewAll">View Details</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-12 md:py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-lego-dark mb-4 font-poppins" data-translate="categoryTitle">Browse by Category</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto" data-translate="categorySubtitle">Explore our diverse Lego collections</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Architecture Category -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 card-hover">
+                    <div class="p-8 text-center">
+                        <div class="w-20 h-20 bg-lego-red rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-building text-white text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-lego-dark mb-3" data-translate="categoryArchitecture">Architecture</h3>
+                        <p class="text-gray-600 mb-6" data-translate="categoryArchitectureDesc">Detailed buildings, houses, and structures</p>
+                        <button onclick="navigateTo('architecture')" class="bg-lego-red text-white px-6 py-3 rounded-lg font-medium hover:bg-lego-dark transition-colors">
+                            <span data-translate="exploreCategory">Explore Category</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Vehicles Category -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 card-hover">
+                    <div class="p-8 text-center">
+                        <div class="w-20 h-20 bg-lego-green rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-car text-white text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-lego-dark mb-3" data-translate="categoryVehicles">Vehicles</h3>
+                        <p class="text-gray-600 mb-6" data-translate="categoryVehiclesDesc">Cars, trucks, and transportation models</p>
+                        <button onclick="navigateTo('vehicles')" class="bg-lego-green text-white px-6 py-3 rounded-lg font-medium hover:bg-lego-dark transition-colors">
+                            <span data-translate="exploreCategory">Explore Category</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- NinjaGO Category -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 card-hover">
+                    <div class="p-8 text-center">
+                        <div class="w-20 h-20 bg-lego-orange rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-leaf text-white text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-lego-dark mb-3" data-translate="categoryNature">NinjaGO</h3>
+                        <p class="text-gray-600 mb-6" data-translate="categoryNatureDesc">NinjaGO belongs to Japanese origins</p>
+                        <button onclick="navigateTo('nature')" class="bg-lego-orange text-white px-6 py-3 rounded-lg font-medium hover:bg-lego-dark transition-colors">
+                            <span data-translate="exploreCategory">Explore Category</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="py-12 md:py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-lego-dark mb-4 font-poppins" data-translate="latestTitle">Latest Blog Posts</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto" data-translate="latestSubtitle">Tips, tutorials, and Lego building insights</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Blog Post 1 -->
+                <article class="bg-gray-50 rounded-xl overflow-hidden border border-gray-200 card-hover">
+                    <img src="https://cdn.tgdd.vn/News/1445040/cach-choi-lego-thu-vi-nhat-giup-tre-sang-tao-cai-6-845x500.jpg
+" alt="Lego house building tutorial" class="w-full h-48 object-cover" loading="lazy">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            <span>March 15, 2024</span>
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-clock mr-2"></i>
+                            <span>5 min read</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-lego-dark mb-3" data-translate="post1Title">Building the Perfect Lego House</h3>
+                        <p class="text-gray-600 mb-4" data-translate="post1Desc">Step-by-step guide to creating detailed architectural models</p>
+                        <a href="javascript:void(0)" class="text-lego-blue font-medium hover:text-lego-dark transition-colors">
+                            <span data-translate="readMore">Read More</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- Blog Post 2 -->
+                <article class="bg-gray-50 rounded-xl overflow-hidden border border-gray-200 card-hover">
+                    <img src="https://cdn.shopify.com/s/files/1/0731/6514/4343/t/7/assets/do-choi-lego-cho-be-2.jpg?v=1686015521
+" alt="Lego car collection display" class="w-full h-48 object-cover" loading="lazy">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            <span>March 10, 2024</span>
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-clock mr-2"></i>
+                            <span>4 min read</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-lego-dark mb-3" data-translate="post2Title">Lego Car Collection Tips</h3>
+                        <p class="text-gray-600 mb-4" data-translate="post2Desc">How to display and maintain your vehicle models</p>
+                        <a href="javascript:void(0)" class="text-lego-blue font-medium hover:text-lego-dark transition-colors">
+                            <span data-translate="readMore">Read More</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- Blog Post 3 -->
+                <article class="bg-gray-50 rounded-xl overflow-hidden border border-gray-200 card-hover">
+                    <img src="https://image.tinnhanhchungkhoan.vn/w660/Uploaded/2026/wpxlcdjwi/2021_12_23/lego-quyet-dinh-dau-tu-nha-may-tai-viet-nam-vi-trien-vong-ve-mot-thi-truong-bung-no-9083.jfif
+" alt="Lego bonsai photography setup" class="w-full h-48 object-cover" loading="lazy">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            <span>March 5, 2024</span>
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-clock mr-2"></i>
+                            <span>6 min read</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-lego-dark mb-3" data-translate="post3Title">NinjaGO</h3>
+                        <p class="text-gray-600 mb-4" data-translate="post3Desc">Creating stunning nature scenes with botanical sets</p>
+                        <a href="javascript:void(0)" class="text-lego-blue font-medium hover:text-lego-dark transition-colors">
+                            <span data-translate="readMore">Read More</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-lego-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- About -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-lego-red rounded-lg flex items-center justify-center">
+                            <i class="fas fa-cube text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold font-poppins" data-translate="siteTitle">Beo's House</h3>
+                    </div>
+                    <p class="text-gray-300 mb-6" data-translate="footerAboutText">Official Lego UK blog showcasing amazing Lego models including houses, cars, bonsai photography and more.</p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-lego-red transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="javascript:void(0)" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-lego-red transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="javascript:void(0)" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-lego-red transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="javascript:void(0)" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-lego-red transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 font-poppins" data-translate="footerQuickLinks">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors" data-translate="navHome">Home</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors" data-translate="navArchitecture">Architecture</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors" data-translate="navVehicles">Vehicles</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors" data-translate="navNature">Nature & Bonsai</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors" data-translate="navBlog">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Categories -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 font-poppins" data-translate="footerCategories">Categories</h4>
+                    <ul class="space-y-3">
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors" data-translate="categoryArchitecture">Architecture</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors" data-translate="categoryVehicles">Vehicles</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors" data-translate="categoryNature">Nature & Bonsai</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors">Technic Models</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-colors">Collector's Edition</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 font-poppins" data-translate="footerContact">Contact Us</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-lego-red mt-1 mr-3"></i>
+                            <span class="text-gray-300" data-translate="footerAddress">123 Brick Lane, London, UK</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-lego-red mr-3"></i>
+                            <span class="text-gray-300" data-translate="footerEmail">hello@beoshouse.co.uk</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-lego-red mr-3"></i>
+                            <span class="text-gray-300" data-translate="footerPhone">+44 20 7123 4567</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400" data-translate="footerCopyright">© 2024 Beo's House. All rights reserved. Lego is a trademark of the LEGO Group.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Navigation Bottom Bar -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 py-3 px-4 flex justify-around items-center z-50">
+        <a href="javascript:void(0)" onclick="navigateTo('home')" class="flex flex-col items-center text-lego-blue">
+            <i class="fas fa-home text-xl mb-1"></i>
+            <span class="text-xs" data-translate="navHome">Home</span>
+        </a>
+        <a href="javascript:void(0)" onclick="navigateTo('architecture')" class="flex flex-col items-center text-gray-600">
+            <i class="fas fa-building text-xl mb-1"></i>
+            <span class="text-xs" data-translate="navArchitecture">Architecture</span>
+        </a>
+        <a href="javascript:void(0)" onclick="navigateTo('vehicles')" class="flex flex-col items-center text-gray-600">
+            <i class="fas fa-car text-xl mb-1"></i>
+            <span class="text-xs" data-translate="navVehicles">Vehicles</span>
+        </a>
+        <a href="javascript:void(0)" onclick="navigateTo('nature')" class="flex flex-col items-center text-gray-600">
+            <i class="fas fa-leaf text-xl mb-1"></i>
+            <span class="text-xs" data-translate="navNature">Nature</span>
+        </a>
+    </div>
+
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set home as active
+            document.querySelector('.nav-link').classList.add('nav-active');
+            
+            // Add smooth scrolling to all links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Mobile menu toggle (if needed in future)
+            const mobileMenuButton = document.createElement('button');
+            mobileMenuButton.className = 'md:hidden fixed top-4 right-4 z-50 bg-lego-blue text-white p-3 rounded-full shadow-lg';
+            mobileMenuButton.innerHTML = '<i class="fas fa-bars"></i>';
+            document.body.appendChild(mobileMenuButton);
+        });
+        
+        // Handle window resize for responsive adjustments
+        window.addEventListener('resize', function() {
+            // Update any responsive elements if needed
+        });
+    </script>
+</body>
+</html>
